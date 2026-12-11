@@ -1,0 +1,12 @@
+<svg viewBox="0 0 80 140" xmlns="http://www.w3.org/2000/svg">
+  <rect class="p-trunk" x="35" y="108" width="10" height="32"/>
+  <polygon class="p-tier p-tier--3" points="40,58 72,114 8,114"/>
+  <polygon class="p-tier p-tier--2" points="40,32 64,82 16,82"/>
+  <polygon class="p-tier p-tier--1" points="40,8 58,50 22,50"/>
+  <g class="p-snow">
+    <polygon points="40,5 49,25 44,22 40,27 36,22 31,25"/>
+    <ellipse cx="27" cy="48" rx="7" ry="3"/><ellipse cx="53" cy="48" rx="7" ry="3"/>
+    <ellipse cx="22" cy="80" rx="8" ry="3.2"/><ellipse cx="58" cy="80" rx="8" ry="3.2"/>
+    <ellipse cx="15" cy="112" rx="9" ry="3.5"/><ellipse cx="65" cy="112" rx="9" ry="3.5"/>
+  </g>
+</svg>

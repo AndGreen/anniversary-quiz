@@ -1,0 +1,40 @@
+<svg viewBox="0 0 220 230" xmlns="http://www.w3.org/2000/svg">
+  <g class="h-smoke">
+    <circle cx="160" cy="40" r="5"/><circle cx="167" cy="26" r="7"/><circle cx="178" cy="11" r="9"/>
+  </g>
+  <rect class="h-chimney" x="150" y="58" width="20" height="50"/>
+  <rect class="h-chimney-cap" x="146" y="54" width="28" height="8" rx="2"/>
+  <rect class="h-snow" x="146" y="49.5" width="28" height="7" rx="3.5"/>
+
+  <rect class="h-wall" x="30" y="116" width="160" height="106"/>
+  <rect class="h-shade" x="30" y="124" width="160" height="7"/>
+  <polygon class="h-roof" points="8,122 110,44 212,122"/>
+  <path class="h-snow-line" d="M11 121 L110 45 L209 121"/>
+  <circle class="h-frame" cx="110" cy="96" r="11"/>
+  <circle class="h-glass" cx="110" cy="96" r="7.5"/>
+  <rect class="h-frame" x="109" y="88" width="2" height="16"/>
+  <rect class="h-frame" x="102" y="95" width="16" height="2"/>
+
+  <rect class="h-frame" x="44" y="146" width="32" height="40" rx="3"/>
+  <rect class="h-glass" x="48" y="150" width="24" height="32" rx="1"/>
+  <rect class="h-frame" x="59" y="150" width="2" height="32"/>
+  <rect class="h-frame" x="48" y="165" width="24" height="2"/>
+  <g class="h-boxflowers"><circle cx="47.0" cy="184" r="3.6" class="h-boxflower h-boxflower--1"/><circle cx="55.6" cy="182" r="3.6" class="h-boxflower h-boxflower--2"/><circle cx="64.2" cy="184" r="3.6" class="h-boxflower h-boxflower--1"/><circle cx="72.8" cy="182" r="3.6" class="h-boxflower h-boxflower--2"/></g>
+  <rect class="h-box" x="41" y="186" width="38" height="8" rx="2"/>
+  <rect class="h-snow" x="41" y="182.5" width="38" height="5.5" rx="2.75"/>
+
+  <rect class="h-frame" x="144" y="146" width="32" height="40" rx="3"/>
+  <rect class="h-glass" x="148" y="150" width="24" height="32" rx="1"/>
+  <rect class="h-frame" x="159" y="150" width="2" height="32"/>
+  <rect class="h-frame" x="148" y="165" width="24" height="2"/>
+  <g class="h-boxflowers"><circle cx="147.0" cy="184" r="3.6" class="h-boxflower h-boxflower--1"/><circle cx="155.6" cy="182" r="3.6" class="h-boxflower h-boxflower--2"/><circle cx="164.2" cy="184" r="3.6" class="h-boxflower h-boxflower--1"/><circle cx="172.8" cy="182" r="3.6" class="h-boxflower h-boxflower--2"/></g>
+  <rect class="h-box" x="141" y="186" width="38" height="8" rx="2"/>
+  <rect class="h-snow" x="141" y="182.5" width="38" height="5.5" rx="2.75"/>
+  <rect class="h-plinth" x="26" y="216" width="168" height="10"/>
+  <path class="h-frame" d="M82 222 V160 a28 28 0 0 1 56 0 V222 Z"/>
+  <path class="h-door" d="M87 222 V160 a23 23 0 0 1 46 0 V222 Z"/>
+  <rect class="h-door-panel" x="95" y="194" width="30" height="22" rx="3"/>
+  <circle class="h-knob" cx="127" cy="188" r="2.8"/>
+  <rect class="h-step" x="76" y="220" width="68" height="9" rx="2"/>
+  <rect class="h-snow" x="76" y="217.5" width="68" height="5" rx="2.5"/>
+</svg>

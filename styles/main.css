@@ -1,0 +1,1348 @@
+/* ==========================================================================
+   Викторина к годовщине — оформление.
+
+   Правило стиля: сцена на фоне нарисована плоским вектором без контуров,
+   а всё, что относится к игре (рамки, кнопки, значки, шрифт заголовков), —
+   пиксельное. Время года задаёт атрибут data-season на .app: он меняет
+   палитру и показывает нужные детали сцены.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Tiny5";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/tiny5-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Tiny5";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/tiny5-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+@font-face {
+  font-family: "Tiny5";
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/tiny5-cyrillic-600-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Tiny5";
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/tiny5-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+@font-face {
+  font-family: "Nunito";
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("fonts/nunito-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Nunito";
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("fonts/nunito-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #bfdcf2;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Корень и палитры сезонов
+   -------------------------------------------------------------------------- */
+
+.app {
+  --ink: #4b3832;
+  --paper: #fff8ea;
+  --px: 4px;
+  --font-pixel: "Tiny5", "Courier New", monospace;
+  --font-text: "Nunito", "Segoe UI", system-ui, sans-serif;
+
+  /* Единица масштаба сцены: домик и деревья растут вместе с экраном. */
+  --u: clamp(2.6px, 0.34vw + 1.9px, 4.6px);
+  --ground-h: clamp(84px, 15vh, 150px);
+  --home-x: 50%;
+
+  /* Постоянные цвета домика. */
+  --wall: #fbeed3;
+  --frame: #e6cfa4;
+  --roof: #cf5f45;
+  --roof-dark: #b24c36;
+  --door: #4d86a8;
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  font-family: var(--font-text);
+  color: var(--ink);
+}
+
+.app[data-season="winter"] {
+  --sky: #bfdcf2;
+  --sun: #fff6d6;
+  --cloud: #f4f9fd;
+  --hill-back: #d7e7f4;
+  --hill-front: #eaf3fa;
+  --ground: #ffffff;
+  --ground-edge: #dce9f4;
+  --trunk: #7a5a48;
+  --pine: #3f806a;
+  --glass: #ffe59a;
+  --accent: #f58a7c;
+}
+
+.app[data-season="spring"] {
+  --sky: #c9ecfb;
+  --sun: #fff0a8;
+  --cloud: #ffffff;
+  --hill-back: #c8ebc0;
+  --hill-front: #addf9f;
+  --ground: #95d58a;
+  --ground-edge: #7cc474;
+  --trunk: #8a6148;
+  --pine: #4d9a6c;
+  --glass: #cfeefc;
+  --accent: #f9a3c4;
+  --c1: #f9b5cf;
+  --c2: #fff1f5;
+  --c3: #ffc59b;
+  --c4: #ffe58f;
+  --c5: #f59ac0;
+  --b1: #ffffff;
+  --b2: #f9b5cf;
+  --b3: #fff0cf;
+  --b4: #ffffff;
+  --b5: #ffd9e8;
+  --bloom-opacity: 0.95;
+  --f-a: #f78fb3;
+  --f-b: #ffffff;
+  --f-c: #ffd86b;
+}
+
+.app[data-season="summer"] {
+  --sky: #a9e1fa;
+  --sun: #ffe066;
+  --cloud: #ffffff;
+  --hill-back: #a6dc93;
+  --hill-front: #86ce78;
+  --ground: #6fc267;
+  --ground-edge: #58ad55;
+  --trunk: #8a6148;
+  --pine: #3f8f5f;
+  --glass: #cfeefc;
+  --accent: #ffd45e;
+  --c1: #57b461;
+  --c2: #6cc36a;
+  --c3: #46a35a;
+  --c4: #7bcb6f;
+  --c5: #4fae5f;
+  --b1: #8fdc88;
+  --b2: #a4e596;
+  --b3: #7fd07e;
+  --b4: #b0ea9f;
+  --b5: #8fdc88;
+  --bloom-opacity: 0.6;
+  --f-a: #ff7a6b;
+  --f-b: #ffd23f;
+  --f-c: #b48cf2;
+}
+
+.app[data-season="autumn"] {
+  --sky: #fbe3bd;
+  --sun: #ffd98a;
+  --cloud: #fff6e6;
+  --hill-back: #f1cb85;
+  --hill-front: #e9b161;
+  --ground: #dd9b4b;
+  --ground-edge: #c98538;
+  --trunk: #7a5a48;
+  --pine: #4c8a5c;
+  --glass: #ffe59a;
+  --accent: #f7ab55;
+  --c1: #f2a03d;
+  --c2: #e8743b;
+  --c3: #f4c542;
+  --c4: #d9573a;
+  --c5: #f6b04a;
+  --b1: #ffd97a;
+  --b2: #f6a05a;
+  --b3: #fff0a6;
+  --b4: #f08a5a;
+  --b5: #ffe08a;
+  --bloom-opacity: 0.85;
+  --f-a: #f2862e;
+  --f-b: #f6c644;
+  --f-c: #d9573a;
+}
+
+/* --------------------------------------------------------------------------
+   Сцена
+   -------------------------------------------------------------------------- */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--sky);
+  transition: background-color 0.9s;
+  pointer-events: none;
+}
+
+.scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.scene svg * {
+  transition: fill 0.9s, stroke 0.9s, opacity 0.6s;
+}
+
+.sprite {
+  position: absolute;
+}
+
+.sun {
+  position: absolute;
+  top: 10vh;
+  right: 11vw;
+  width: calc(var(--u) * 20);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 calc(var(--u) * 4) color-mix(in srgb, var(--sun) 40%, transparent);
+  transition: background-color 0.9s, box-shadow 0.9s;
+}
+
+.cloud {
+  position: absolute;
+  left: 0;
+  width: calc(var(--u) * 34);
+  height: calc(var(--u) * 9);
+  border-radius: 999px;
+  background: var(--cloud);
+  animation: drift 90s linear infinite;
+}
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: inherit;
+}
+.cloud::before {
+  left: 16%;
+  bottom: 35%;
+  width: 36%;
+}
+.cloud::after {
+  left: 44%;
+  bottom: 25%;
+  width: 28%;
+}
+.cloud--1 {
+  top: 14vh;
+  animation-delay: -20s;
+}
+.cloud--2 {
+  top: 27vh;
+  scale: 0.7;
+  animation-duration: 120s;
+  animation-delay: -75s;
+}
+.cloud--3 {
+  top: 6vh;
+  scale: 0.85;
+  animation-duration: 105s;
+  animation-delay: -55s;
+}
+
+@keyframes drift {
+  from {
+    translate: -40vw 0;
+  }
+  to {
+    translate: 110vw 0;
+  }
+}
+
+.hills {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: calc(var(--ground-h) - 2px);
+}
+.hills svg {
+  height: 100%;
+}
+.hills--back {
+  height: clamp(120px, 27vh, 260px);
+}
+.hills--back path {
+  fill: var(--hill-back);
+}
+.hills--front {
+  height: clamp(70px, 16vh, 160px);
+}
+.hills--front path {
+  fill: var(--hill-front);
+}
+
+.ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--ground-h);
+  background: var(--ground);
+  border-top: calc(var(--u) * 1.5) solid var(--ground-edge);
+  transition: background-color 0.9s, border-color 0.9s;
+}
+
+/* --- Лесок ---------------------------------------------------------------- */
+
+.tree,
+.pine {
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+}
+.tree {
+  width: calc(var(--u) * 46);
+  bottom: calc(var(--ground-h) - var(--u) * 3);
+}
+.pine {
+  width: calc(var(--u) * 30);
+  bottom: calc(var(--ground-h) - var(--u) * 2);
+}
+
+.pine--1 {
+  left: 3%;
+  scale: 0.85;
+  bottom: calc(var(--ground-h) + var(--u) * 7);
+}
+.tree--1 {
+  left: 11%;
+  --crown: var(--c1);
+  --bloom: var(--b1);
+}
+.tree--2 {
+  left: 25%;
+  scale: -0.78 0.78;
+  bottom: calc(var(--ground-h) + var(--u) * 8);
+  --crown: var(--c2);
+  --bloom: var(--b2);
+}
+.pine--2 {
+  left: 36%;
+}
+.tree--3 {
+  left: 47%;
+  scale: 0.8;
+  bottom: calc(var(--ground-h) + var(--u) * 6);
+  --crown: var(--c3);
+  --bloom: var(--b3);
+}
+.tree--4 {
+  left: 60%;
+  scale: -1 1;
+  --crown: var(--c4);
+  --bloom: var(--b4);
+}
+.pine--3 {
+  left: 72%;
+  scale: 0.8;
+  bottom: calc(var(--ground-h) + var(--u) * 8);
+}
+.tree--5 {
+  left: 90%;
+  --crown: var(--c5);
+  --bloom: var(--b5);
+}
+.pine--4 {
+  left: 98%;
+  scale: 1.05;
+}
+
+.t-trunk {
+  fill: var(--trunk);
+}
+.t-branch {
+  fill: none;
+  stroke: var(--trunk);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.t-snow {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  opacity: 0;
+}
+.t-crown {
+  fill: var(--crown);
+}
+.t-shade {
+  fill: rgba(75, 56, 50, 0.09);
+}
+.t-bloom {
+  fill: var(--bloom);
+  opacity: var(--bloom-opacity);
+}
+
+.p-trunk {
+  fill: var(--trunk);
+}
+.p-tier {
+  fill: var(--pine);
+  stroke: var(--pine);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.p-tier--2 {
+  fill: color-mix(in srgb, var(--pine) 90%, #fff);
+  stroke: color-mix(in srgb, var(--pine) 90%, #fff);
+}
+.p-tier--1 {
+  fill: color-mix(in srgb, var(--pine) 80%, #fff);
+  stroke: color-mix(in srgb, var(--pine) 80%, #fff);
+}
+.p-snow {
+  fill: #fff;
+  opacity: 0;
+}
+
+[data-season="winter"] :is(.t-crown, .t-shade, .t-bloom) {
+  opacity: 0;
+}
+[data-season="winter"] :is(.t-snow, .p-snow) {
+  opacity: 1;
+}
+
+/* --- Домик и то, что вокруг него ------------------------------------------ */
+
+.homestead {
+  position: absolute;
+  left: var(--home-x);
+  bottom: calc(var(--ground-h) - var(--u) * 6);
+  width: calc(var(--u) * 78);
+  translate: -50% 0;
+}
+
+.house {
+  position: relative;
+}
+.house__body {
+  position: relative;
+}
+/* Центр венка — на двери: точка (110, 164) в координатах house.svg. */
+.house__wreath {
+  left: 40%;
+  top: 61.7%;
+  width: 20%;
+}
+
+.h-wall {
+  fill: var(--wall);
+}
+.h-shade {
+  fill: rgba(75, 56, 50, 0.08);
+}
+.h-roof {
+  fill: var(--roof);
+  stroke: var(--roof);
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+.h-chimney,
+.h-chimney-cap {
+  fill: var(--roof-dark);
+}
+.h-frame {
+  fill: var(--frame);
+}
+.h-glass {
+  fill: var(--glass);
+}
+.h-door {
+  fill: var(--door);
+}
+.h-door-panel {
+  fill: rgba(40, 30, 30, 0.14);
+}
+.h-knob {
+  fill: #ffd86b;
+}
+.h-plinth {
+  fill: #cdb894;
+}
+.h-step {
+  fill: #b9a482;
+}
+.h-box {
+  fill: #a9744f;
+}
+.h-boxflower--1 {
+  fill: var(--f-a);
+}
+.h-boxflower--2 {
+  fill: var(--f-b);
+}
+.h-snow {
+  fill: #fff;
+  opacity: 0;
+}
+.h-snow-line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.h-smoke {
+  opacity: 0;
+}
+.h-smoke circle {
+  fill: #fff;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: smoke 3.6s ease-in-out infinite;
+}
+.h-smoke circle:nth-child(2) {
+  animation-delay: -1.2s;
+}
+.h-smoke circle:nth-child(3) {
+  animation-delay: -2.4s;
+}
+
+@keyframes smoke {
+  0%,
+  100% {
+    transform: translateY(2px) scale(0.85);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-3px) scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+[data-season="winter"] :is(.h-snow, .h-snow-line) {
+  opacity: 1;
+}
+[data-season="winter"] .h-boxflowers {
+  opacity: 0;
+}
+[data-season="winter"] .h-smoke,
+[data-season="autumn"] .h-smoke {
+  opacity: 1;
+}
+
+/* Венок: в файле лежат все четыре, виден один. */
+.wreath .w {
+  opacity: 0;
+}
+[data-season="winter"] .w--winter,
+[data-season="spring"] .w--spring,
+[data-season="summer"] .w--summer,
+[data-season="autumn"] .w--autumn {
+  opacity: 1;
+}
+
+/* Сезонные детали у домика. По умолчанию скрыты. */
+.xmas-tree,
+.mulled-wine,
+.pumpkins,
+.flowers {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.xmas-tree {
+  left: -17%;
+  bottom: calc(var(--u) * -4);
+  width: calc(var(--u) * 33);
+}
+.x-tree .p-tier {
+  fill: #368a63;
+  stroke: #368a63;
+}
+.x-tree .p-tier--2 {
+  fill: #3f9a70;
+  stroke: #3f9a70;
+}
+.x-tree .p-tier--1 {
+  fill: #4aa97c;
+  stroke: #4aa97c;
+}
+.x-garland {
+  fill: none;
+  stroke: #ffe08a;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.x-star {
+  fill: #ffd23f;
+}
+.x-snow {
+  fill: #fff;
+}
+
+.mulled-wine {
+  left: 69%;
+  bottom: calc(var(--u) * -5);
+  width: calc(var(--u) * 13);
+}
+.m-steam {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  animation: steam 2.8s ease-in-out infinite;
+}
+.m-steam--2 {
+  animation-delay: -1.4s;
+}
+
+@keyframes steam {
+  0%,
+  100% {
+    transform: translateY(2px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 0.95;
+  }
+}
+
+.pumpkins {
+  left: 66%;
+  bottom: calc(var(--u) * -4);
+  width: calc(var(--u) * 27);
+}
+
+.flowers {
+  bottom: calc(var(--u) * -3);
+  width: calc(var(--u) * 25);
+}
+.flowers--left {
+  left: 2%;
+}
+.flowers--right {
+  left: 66%;
+}
+.f-stem {
+  fill: none;
+  stroke: #4f9e55;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.f-leaf {
+  fill: #4f9e55;
+}
+.f-petal--a {
+  fill: var(--f-a);
+}
+.f-petal--b {
+  fill: var(--f-b);
+}
+.f-petal--c {
+  fill: var(--f-c);
+}
+.f-center {
+  fill: #fff3b0;
+}
+[data-season="summer"] .f-center {
+  fill: #f08a24;
+}
+
+[data-season="winter"] :is(.xmas-tree, .mulled-wine),
+[data-season="autumn"] .pumpkins,
+[data-season="spring"] .flowers,
+[data-season="summer"] .flowers {
+  opacity: 1;
+}
+
+/* --- То, что летает -------------------------------------------------------- */
+
+.particles {
+  position: absolute;
+  inset: 0;
+}
+
+.p {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  width: calc(var(--u) * 2.2 * var(--size));
+  aspect-ratio: 1;
+  animation: fall var(--dur) linear var(--delay) infinite;
+  will-change: transform;
+}
+.p i {
+  display: none;
+}
+
+@keyframes fall {
+  from {
+    transform: translate3d(0, -6vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift), 106vh, 0) rotate(var(--spin));
+  }
+}
+@keyframes snowfall {
+  from {
+    transform: translate3d(0, -6vh, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), 106vh, 0);
+  }
+}
+
+/* Зима: квадратные «пиксельные» снежинки. */
+[data-season="winter"] .p {
+  background: #fff;
+  animation-name: snowfall;
+}
+
+/* Весна: лепестки. */
+[data-season="spring"] .p {
+  background: #fbc4d8;
+  border-radius: 100% 0 100% 0;
+  width: calc(var(--u) * 2.8 * var(--size));
+}
+[data-season="spring"] .p:nth-child(3n) {
+  background: #fff;
+}
+[data-season="spring"] .p:nth-child(n + 17) {
+  display: none;
+}
+
+/* Осень: листья. */
+[data-season="autumn"] .p {
+  background: #f2a03d;
+  border-radius: 0 80% 0 80%;
+  width: calc(var(--u) * 3.6 * var(--size));
+}
+[data-season="autumn"] .p:nth-child(3n) {
+  background: #e8743b;
+}
+[data-season="autumn"] .p:nth-child(3n + 1) {
+  background: #f4c542;
+}
+[data-season="autumn"] .p:nth-child(n + 21) {
+  display: none;
+}
+
+/* Лето: бабочки. Первые семь частиц порхают над травой. */
+[data-season="summer"] .p {
+  top: calc(40% + var(--y) * 0.38);
+  width: calc(var(--u) * 6 * var(--size));
+  --wing: #fff;
+  animation: wander calc(var(--dur) * 1.4) ease-in-out var(--delay) infinite alternate;
+}
+[data-season="summer"] .p:nth-child(n + 8) {
+  display: none;
+}
+[data-season="summer"] .p:nth-child(3n) {
+  --wing: #ffd23f;
+}
+[data-season="summer"] .p:nth-child(3n + 1) {
+  --wing: #ff9d6b;
+}
+[data-season="summer"] .p:nth-child(5) {
+  --wing: #b9a2f5;
+}
+[data-season="summer"] .p i {
+  display: block;
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: var(--wing);
+  animation: flap 0.26s ease-in-out infinite alternate;
+}
+[data-season="summer"] .p i:first-child {
+  left: 0;
+  border-radius: 85% 15% 35% 85%;
+  transform-origin: 100% 50%;
+}
+[data-season="summer"] .p i:last-child {
+  right: 0;
+  border-radius: 15% 85% 85% 35%;
+  transform-origin: 0 50%;
+}
+
+@keyframes wander {
+  0% {
+    transform: translate(0, 0) rotate(-8deg);
+  }
+  25% {
+    transform: translate(7vw, -6vh) rotate(10deg);
+  }
+  50% {
+    transform: translate(13vw, 1vh) rotate(-6deg);
+  }
+  75% {
+    transform: translate(5vw, -9vh) rotate(12deg);
+  }
+  100% {
+    transform: translate(-6vw, -3vh) rotate(-10deg);
+  }
+}
+@keyframes flap {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.25);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Игра поверх сцены
+   -------------------------------------------------------------------------- */
+
+/* Пиксельная рамка: четыре полоски без уголков плюс тень снизу. */
+.pixel-box {
+  background: var(--paper);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink),
+    0 calc(var(--px) * 3) 0 0 rgba(75, 56, 50, 0.22);
+}
+
+.px {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.px-a {
+  fill: currentColor;
+}
+.px-b {
+  fill: var(--px-b, #ffd23f);
+}
+
+.topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: max(16px, env(safe-area-inset-top));
+  flex: none;
+}
+
+.score {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.1em 0.8em 0.15em;
+  font: 600 2rem/1.2 var(--font-pixel);
+}
+.score__side {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-width: 2.2em;
+}
+.score__side--yes {
+  justify-content: flex-end;
+}
+.score__side b {
+  font-weight: 600;
+  min-width: 0.7em;
+  text-align: center;
+}
+.score .icon {
+  width: 0.72em;
+  flex: none;
+}
+.score__side--yes .icon {
+  color: #e8574b;
+}
+.score__side--no .icon {
+  color: #a8978c;
+}
+.score__colon {
+  translate: 0 -0.06em;
+}
+
+.progress {
+  display: flex;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.dot--yes {
+  background: #7fd58c;
+}
+.dot--no {
+  background: #f4a69b;
+}
+.dot--now {
+  background: var(--accent);
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes blink {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.35;
+  }
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: min(100vw - 40px, 400px);
+  margin: 22px 0 26px;
+  padding: 18px 18px 22px;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  animation: pop 0.32s steps(4, jump-none) both;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.title {
+  margin: 0;
+  font: 600 2.5rem/1.05 var(--font-pixel);
+}
+.title--small {
+  font-size: 1.7rem;
+}
+.lead {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.emblem {
+  position: relative;
+  width: 104px;
+  margin: -2px 0 -4px;
+}
+.emblem .wreath {
+  position: relative;
+}
+.emblem .wreath .w {
+  transition: opacity 0.6s;
+}
+.emblem__heart {
+  position: absolute;
+  left: 50%;
+  top: 47.8%;
+  width: 27px;
+  translate: -50% -50%;
+  color: #e8574b;
+  animation: beat 1.1s steps(2, jump-none) infinite;
+}
+
+@keyframes beat {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.15;
+  }
+}
+
+/* --- Раунд ----------------------------------------------------------------- */
+
+.round__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+}
+.round__month {
+  margin: 0;
+  font: 600 1.6rem/1.1 var(--font-pixel);
+}
+.round__count {
+  font: 400 1.15rem/1 var(--font-pixel);
+  opacity: 0.65;
+}
+
+.photo {
+  --px: 3px;
+  width: min(100%, 300px, 38vh);
+  min-width: 180px;
+  margin: 3px 0 6px;
+  padding: 8px;
+  background: #fff;
+}
+.photo__frame {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #f1e6d3;
+}
+/* Левый верхний угол картинки стоит в центре рамки, остальное делает
+   transform: см. Card::fragment_transform в src/content.rs. */
+.photo__img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: 100%;
+  max-height: 100%;
+  transform-origin: 0 0;
+  transition: transform 1.4s cubic-bezier(0.2, 0.75, 0.2, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Невидимая картинка следующего раунда: нужна только для загрузки. */
+.preload {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  animation: pop 0.28s steps(3, jump-none) both;
+}
+.ask {
+  margin: 0;
+  font: 400 1.2rem/1.25 var(--font-pixel);
+}
+.answer {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.hint {
+  width: 100%;
+  margin: 2px 0;
+  padding: 0.55em 0.8em;
+  background: #fff1bd;
+  box-shadow: 0 0 0 2px var(--ink);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: left;
+  animation: pop 0.28s steps(3, jump-none) both;
+}
+.hint__label {
+  font-family: var(--font-pixel);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 6px;
+  margin-top: 2px;
+}
+
+.btn {
+  appearance: none;
+  min-height: 44px;
+  margin: var(--px);
+  padding: 0.45em 0.75em 0.6em;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 0;
+  background: var(--btn, #fff);
+  color: var(--ink);
+  font: 600 1.25rem/1.2 var(--font-pixel);
+  cursor: pointer;
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink),
+    inset 0 -5px 0 0 rgba(75, 56, 50, 0.16);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover {
+  filter: brightness(1.05);
+}
+.btn:active {
+  translate: 0 2px;
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink),
+    inset 0 -2px 0 0 rgba(75, 56, 50, 0.16);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  filter: none;
+  translate: none;
+}
+.btn:focus-visible,
+.season:focus-visible {
+  outline: 3px solid #2f6fd0;
+  outline-offset: 6px;
+}
+.btn--main {
+  --btn: var(--accent);
+}
+.btn--yes {
+  --btn: #8fdc98;
+}
+.btn--no {
+  --btn: #ffb5aa;
+}
+
+/* --- Финал ----------------------------------------------------------------- */
+
+.final-score {
+  margin: -4px 0;
+  font: 600 3.2rem/1 var(--font-pixel);
+}
+.final-score__yes {
+  color: #d94a3f;
+}
+.final-score__no {
+  color: #a8978c;
+}
+
+.prize {
+  width: 100%;
+  margin-top: 4px;
+  padding: 12px 12px 14px;
+  background: #ffeef1;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.prize__title {
+  margin: 0 0 4px;
+  font: 600 1.45rem/1.15 var(--font-pixel);
+}
+.prize__line {
+  margin: 0 0 12px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.hearts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  max-height: 136px;
+  overflow-y: auto;
+}
+.heart {
+  width: 26px;
+  color: #e8574b;
+  animation: pop 0.3s steps(3, jump-none) both;
+}
+.heart--bonus {
+  color: #f79ac0;
+}
+
+/* --- Переключатель сезона --------------------------------------------------- */
+
+/* На телефоне стоит под карточкой и прижат к низу экрана; если карточка
+   не помещается по высоте, уезжает вниз вместе с ней и ничего не закрывает. */
+.seasons {
+  --px: 3px;
+  position: relative;
+  z-index: 3;
+  flex: none;
+  display: flex;
+  gap: 3px;
+  margin-top: auto;
+  padding: 3px;
+}
+.season {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.season .px {
+  width: 24px;
+}
+.season--winter {
+  color: #5aa7d9;
+}
+.season--spring {
+  color: #f58fb5;
+}
+.season--summer {
+  color: #f2a81d;
+}
+.season--autumn {
+  color: #e8743b;
+  --px-b: #8a6148;
+}
+.season.is-active {
+  background: color-mix(in srgb, var(--accent) 45%, #fff);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.season--auto {
+  width: auto;
+  padding: 0 10px 2px;
+  font: 400 1.1rem/1 var(--font-pixel);
+}
+.season--auto.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Широкий экран: карточка по центру, домик уезжает вправо от неё.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 899px) {
+  /* На узком экране лесок прореживается, чтобы не спорить с домиком. */
+  .tree--2,
+  .tree--3,
+  .pine--1,
+  .pine--4 {
+    display: none;
+  }
+  .tree--1 {
+    left: 9%;
+  }
+  .pine--2 {
+    left: 27%;
+    scale: 0.85;
+    bottom: calc(var(--ground-h) + var(--u) * 7);
+  }
+  .tree--4 {
+    left: 93%;
+  }
+  .pine--3 {
+    left: 76%;
+  }
+  .tree--5 {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .btn {
+    padding-inline: 0.6em;
+    font-size: 1.12rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .app {
+    --home-x: 78%;
+    padding-bottom: 40px;
+  }
+  .card {
+    margin-top: auto;
+    margin-bottom: auto;
+    width: 420px;
+    padding: 22px 24px 26px;
+  }
+  .topbar {
+    padding-top: 24px;
+  }
+  .seasons {
+    position: fixed;
+    left: 28px;
+    bottom: 26px;
+    margin: 0;
+  }
+  .sun {
+    right: auto;
+    left: 12vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .p,
+  .p i,
+  .dot--now,
+  .emblem__heart,
+  .h-smoke circle,
+  .m-steam {
+    animation: none !important;
+  }
+  .particles {
+    display: none;
+  }
+  .photo__img {
+    transition-duration: 0.01s;
+  }
+}

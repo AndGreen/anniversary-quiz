@@ -1,0 +1,31 @@
+[package]
+name = "anniversary-quiz"
+version = "0.1.0"
+edition = "2021"
+description = "Мини-викторина к годовщине: 12 месяцев, 12 кусочков фотографий"
+
+[dependencies]
+leptos = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = { version = "0.8", default-features = false, features = ["parse"] }
+console_error_panic_hook = "0.1"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Storage", "Location"] }
+
+[features]
+default = ["csr"]
+# Обычная сборка для браузера (её использует Trunk).
+csr = ["leptos/csr"]
+# Только для examples/snapshot.rs: рендер экранов в статичный HTML без браузера.
+ssr = ["leptos/ssr"]
+
+[[example]]
+name = "snapshot"
+required-features = ["ssr"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
