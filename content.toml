@@ -24,11 +24,15 @@ extras = ["photos/dec/IMG_3646.webp", "photos/dec/IMG_3652.webp"]
 
 [[cards]]
 month = 1
-image = "photos/jan/main.webp"
-focus = [83, 30]
-zoom = 4
-hint = "Ангелочки сошли с небес"
-extras = ["photos/jan/IMG_4066.webp", "photos/jan/IMG_4082.webp"]
+image = "photos/jan/main-2.webp"
+focus = [47, 68]
+zoom = 7
+hint = "Любимая кофейня за МКАДом"
+extras = [
+  "photos/jan/img_3434.webp",
+  "photos/jan/IMG_4066.webp",
+  "photos/jan/IMG_4082.webp",
+]
 
 [[cards]]
 month = 2
@@ -89,9 +93,9 @@ extras = [
 [[cards]]
 month = 7
 image = "photos/jul/main.webp"
-focus = [46, 18]
+focus = [82, 27]
 zoom = 4
-hint = "Тут все просто =)"
+hint = "Застеклять фу!"
 extras = [
   "photos/jul/IMG_20260709_204937887.webp",
   "photos/jul/IMG_20260721_224244268.webp",
