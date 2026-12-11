@@ -8,6 +8,9 @@ use serde::{Deserialize, Serialize};
 /// Сколько бонусных поцелуйчиков положено «в любом случае».
 pub const STARTING_BONUS: u32 = 3;
 
+/// Сколько подсказок можно открыть за всю игру.
+pub const HINT_LIMIT: u32 = 3;
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
 pub enum Stage {
     /// Виден только кусочек фотографии.
@@ -35,6 +38,10 @@ pub struct GameState {
     /// Ответы по уже сыгранным карточкам: `true` — угадано.
     pub results: Vec<bool>,
     pub hint_open: bool,
+    /// Сколько подсказок уже открыто за игру (не больше [`HINT_LIMIT`]).
+    /// `default` — чтобы старые сохранения без этого поля тоже загружались.
+    #[serde(default)]
+    pub hints_used: u32,
     pub bonus: u32,
     /// `None` — сезон выбирается автоматически по месяцу карточки.
     pub season_override: Option<Season>,
@@ -59,6 +66,7 @@ impl Default for GameState {
             phase: Phase::Intro,
             results: Vec::new(),
             hint_open: false,
+            hints_used: 0,
             bonus: STARTING_BONUS,
             season_override: None,
         }
@@ -81,7 +89,16 @@ impl GameState {
                     }
                 };
             }
-            (Msg::OpenHint, Phase::Round { .. }) => self.hint_open = true,
+            (
+                Msg::OpenHint,
+                Phase::Round {
+                    stage: Stage::Fragment,
+                    ..
+                },
+            ) if !self.hint_open && self.hints_left() > 0 => {
+                self.hint_open = true;
+                self.hints_used += 1;
+            }
             (
                 Msg::Reveal,
                 Phase::Round {
@@ -138,6 +155,11 @@ impl GameState {
         }
     }
 
+    /// Сколько подсказок ещё можно открыть.
+    pub fn hints_left(&self) -> u32 {
+        HINT_LIMIT.saturating_sub(self.hints_used)
+    }
+
     pub fn guessed(&self) -> usize {
         self.results.iter().filter(|&&r| r).count()
     }
@@ -154,6 +176,9 @@ impl GameState {
     /// Подходит ли сохранённое состояние к игре из `total` карточек.
     /// Нужно при загрузке из localStorage: набор карточек мог измениться.
     pub fn fits(&self, total: usize) -> bool {
+        if self.hints_used > HINT_LIMIT {
+            return false;
+        }
         match self.phase {
             Phase::Intro => self.results.is_empty(),
             Phase::Round { index, stage } => {
@@ -228,6 +253,52 @@ mod tests {
         s.apply(Msg::Answer(false), TOTAL);
         s.apply(Msg::Next, TOTAL);
         assert!(!s.hint_open);
+    }
+
+    #[test]
+    fn only_three_hints_per_game() {
+        let mut s = GameState::default();
+        s.apply(Msg::Start, TOTAL);
+        assert_eq!(s.hints_left(), HINT_LIMIT);
+        for card in 0..5 {
+            s.apply(Msg::OpenHint, TOTAL);
+            s.apply(Msg::OpenHint, TOTAL);
+            let expected = card < HINT_LIMIT as usize;
+            assert_eq!(s.hint_open, expected, "карточка {card}");
+            s.apply(Msg::Reveal, TOTAL);
+            s.apply(Msg::Answer(true), TOTAL);
+            s.apply(Msg::Next, TOTAL);
+        }
+        assert_eq!(s.hints_used, HINT_LIMIT, "повторное нажатие не тратит подсказку");
+        assert_eq!(s.hints_left(), 0);
+    }
+
+    #[test]
+    fn hint_cannot_be_opened_after_reveal() {
+        let mut s = GameState::default();
+        s.apply(Msg::Start, TOTAL);
+        s.apply(Msg::Reveal, TOTAL);
+        s.apply(Msg::OpenHint, TOTAL);
+        assert!(!s.hint_open);
+        assert_eq!(s.hints_used, 0);
+    }
+
+    #[test]
+    fn restart_returns_all_hints() {
+        let mut s = GameState::default();
+        s.apply(Msg::Start, TOTAL);
+        s.apply(Msg::OpenHint, TOTAL);
+        s.apply(Msg::Restart, TOTAL);
+        assert_eq!(s.hints_left(), HINT_LIMIT);
+    }
+
+    #[test]
+    fn old_save_without_hint_counter_still_loads() {
+        let mut v = serde_json::to_value(play(&[true])).unwrap();
+        v.as_object_mut().unwrap().remove("hints_used");
+        let s: GameState = serde_json::from_value(v).unwrap();
+        assert_eq!(s.hints_used, 0);
+        assert!(s.fits(TOTAL));
     }
 
     #[test]

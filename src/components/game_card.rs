@@ -96,6 +96,7 @@ fn Round(
     });
     let revealed = Memo::new(move |_| stage.get() != Stage::Fragment);
     let hint_open = Memo::new(move |_| state.with(|s| s.hint_open));
+    let hints_left = Memo::new(move |_| state.with(|s| s.hints_left()));
     // Следующая фотография подгружается заранее, чтобы кусочек появлялся сразу.
     let next_image = content.with_value(|c| c.cards.get(index + 1).map(|next| next.image.clone()));
     let is_last = index + 1 == total;
@@ -189,10 +190,10 @@ fn Round(
                                 <button
                                     type="button"
                                     class="btn"
-                                    disabled=move || hint_open.get()
+                                    disabled=move || hint_open.get() || hints_left.get() == 0
                                     on:click=move |_| dispatch.run(Msg::OpenHint)
                                 >
-                                    {texts::HINT}
+                                    {move || texts::hint_button(hints_left.get())}
                                 </button>
                                 <button
                                     type="button"

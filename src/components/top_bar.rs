@@ -1,12 +1,13 @@
 //! Счёт сверху и переключатель времени года снизу.
 
-use crate::model::{GameState, Msg, Phase};
+use crate::model::{GameState, Msg, Phase, HINT_LIMIT};
 use crate::season::Season;
 use crate::sprites::{self, pixel_svg};
 use crate::texts;
 use leptos::prelude::*;
 
-/// Табличка со счётом «угадано : не угадано» и точки-месяцы под ней.
+/// Табличка со счётом «угадано : не угадано», точки-месяцы под ней
+/// и лампочки-подсказки (горят оставшиеся, видны только во время игры).
 #[component]
 pub fn TopBar(state: RwSignal<GameState>, total: usize) -> impl IntoView {
     let guessed = Memo::new(move |_| state.with(|s| s.guessed()));
@@ -20,6 +21,9 @@ pub fn TopBar(state: RwSignal<GameState>, total: usize) -> impl IntoView {
             None => "dot",
         })
     };
+
+    let hints_left = Memo::new(move |_| state.with(|s| s.hints_left()));
+    let in_round = Memo::new(move |_| state.with(|s| matches!(s.phase, Phase::Round { .. })));
 
     view! {
         <header class="topbar">
@@ -39,6 +43,33 @@ pub fn TopBar(state: RwSignal<GameState>, total: usize) -> impl IntoView {
                     .map(|i| view! { <li class=move || dot_class(i)></li> })
                     .collect_view()}
             </ol>
+            <Show when=move || in_round.get()>
+                <div
+                    class="hints pixel-box"
+                    role="status"
+                    aria-label=move || texts::hints_left_label(hints_left.get())
+                    title=move || texts::hints_left_label(hints_left.get())
+                >
+                    <span class="hints__label" aria-hidden="true">{texts::HINTS}</span>
+                    {(0..HINT_LIMIT)
+                        .map(|i| {
+                            view! {
+                                <span
+                                    class=move || {
+                                        if i < hints_left.get() {
+                                            "icon hints__bulb"
+                                        } else {
+                                            "icon hints__bulb is-used"
+                                        }
+                                    }
+                                    aria-hidden="true"
+                                    inner_html=pixel_svg(sprites::BULB)
+                                ></span>
+                            }
+                        })
+                        .collect_view()}
+                </div>
+            </Show>
         </header>
     }
 }

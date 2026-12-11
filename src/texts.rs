@@ -4,6 +4,7 @@
 pub const START: &str = "Начать";
 pub const QUESTION: &str = "Что это за место и что за событие?";
 pub const HINT: &str = "Подсказка";
+pub const HINTS: &str = "Подсказки";
 pub const REVEAL: &str = "Показать фото";
 pub const ASK_RESULT: &str = "Ну что, угадала?";
 pub const GUESSED: &str = "Угадала!";
@@ -61,6 +62,20 @@ pub fn verdict(guessed: usize, total: usize) -> &'static str {
         1..=39 => "Зато сколько всего мы сейчас вспомнили!",
         _ => "Ничего страшного — главное, что всё это было с нами.",
     }
+}
+
+/// Надпись на кнопке подсказки. Сколько осталось, видно в счётчике вверху.
+pub fn hint_button(left: u32) -> &'static str {
+    if left == 0 {
+        "Подсказок больше нет"
+    } else {
+        HINT
+    }
+}
+
+/// Подпись для экранного диктора к счётчику подсказок вверху.
+pub fn hints_left_label(left: u32) -> String {
+    format!("Осталось подсказок: {left}")
 }
 
 /// Строка с призом на слайде приза.
