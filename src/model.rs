@@ -5,7 +5,7 @@
 use crate::season::Season;
 use serde::{Deserialize, Serialize};
 
-/// Сколько бонусных поцелуев положено «в любом случае».
+/// Сколько бонусных поцелуйчиков положено «в любом случае».
 pub const STARTING_BONUS: u32 = 3;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
@@ -125,7 +125,7 @@ impl GameState {
         self.results.len() - self.guessed()
     }
 
-    /// Итоговый приз: по поцелую за каждую угаданную карточку плюс бонусные.
+    /// Итоговый приз: по поцелуйчику за каждую угаданную карточку плюс бонусные.
     pub fn kisses(&self) -> u32 {
         self.guessed() as u32 + self.bonus
     }
