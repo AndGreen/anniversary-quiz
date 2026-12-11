@@ -11,6 +11,7 @@ subtitle = "12 месяцев — 12 кусочков. Угадай по кус�
 #            [0, 0] — левый верхний угол, [50, 50] — центр, [100, 100] — правый нижний
 #   zoom   — увеличение кусочка: 4 — легко, 6 — нормально, 8 — сложно
 #   hint   — подсказка, открывается только по кнопке (всего 3 на игру)
+#   answer — правильный ответ, для себя: в игре нигде не показывается
 #   extras — дополнительные фото этого месяца, показываются после ответа
 #            (их можно листать и открывать на весь экран); можно не писать.
 
@@ -20,6 +21,7 @@ image = "photos/dec/main.webp"
 focus = [34, 68]
 zoom = 3.5
 hint = "Место силы"
+answer = "Даблби"
 extras = ["photos/dec/IMG_3646.webp", "photos/dec/IMG_3652.webp"]
 
 [[cards]]
@@ -28,6 +30,7 @@ image = "photos/jan/main-2.webp"
 focus = [47, 68]
 zoom = 7
 hint = "Любимая кофейня за МКАДом"
+answer = "Сад"
 extras = [
   "photos/jan/img_3434.webp",
   "photos/jan/IMG_4066.webp",
@@ -40,6 +43,7 @@ image = "photos/feb/main.webp"
 focus = [66, 31]  # кусочек выбран случайно — поправьте
 zoom = 5
 hint = "Это квартира, но необычная"
+answer = "Музей Масловки"
 extras = ["photos/feb/IMG_4425.webp", "photos/feb/IMG_4563.webp", "photos/feb/IMG_4598.webp"]
 
 [[cards]]
@@ -48,7 +52,12 @@ image = "photos/mar/main.webp"
 focus = [84, 39]
 zoom = 4
 hint = "Домик для растений"
-extras = ["photos/mar/IMG_4775.webp", "photos/mar/IMG_4919.webp"]
+answer = "Оранжерея"
+extras = [
+  "photos/mar/IMG_4775.webp",
+  "photos/mar/IMG_4892.webp",
+  "photos/mar/IMG_4919.webp",
+]
 
 [[cards]]
 month = 4
@@ -56,6 +65,7 @@ image = "photos/apr/main.webp"
 focus = [64, 57]
 zoom = 6
 hint = "Кто-то воскрес"
+answer = "Дом"
 extras = [
   "photos/apr/IMG_5013.webp",
   "photos/apr/img.webp",
@@ -67,6 +77,7 @@ image = "photos/may/main.webp"
 focus = [84, 52]
 zoom = 4
 hint = "Любимый парк"
+answer = "Петровский парк"
 extras = [
   "photos/may/IMG_0045.webp",
   "photos/may/IMG_0046.webp",
@@ -82,6 +93,7 @@ image = "photos/jun/main.webp"
 focus = [22, 33]
 zoom = 4
 hint = "Мява очень любит эти места"
+answer = "Барахолка на Тимирязевской"
 extras = [
   "photos/jun/70a4abe41da889f5bb440357a0e81c66.webp",
   "photos/jun/DSC00451.webp",
@@ -96,6 +108,7 @@ image = "photos/jul/main.webp"
 focus = [82, 27]
 zoom = 4
 hint = "Застеклять фу!"
+answer = "Балкон"
 extras = [
   "photos/jul/IMG_20260709_204937887.webp",
   "photos/jul/IMG_20260721_224244268.webp",
@@ -105,14 +118,15 @@ extras = [
 
 [[cards]]
 month = 8
-image = "photos/aug/main.webp"
-focus = [49, 86]
+image = "photos/aug/IMG_20260810_153257694.webp"
+focus = [42, 43]
 zoom = 4
-hint = "Провожалки"
+hint = "Лучший день лета"
+answer = "Парк Михалково"
 extras = [
+  "photos/aug/main.webp",
   "photos/aug/IMG_20260803_174349116.webp",
   "photos/aug/IMG_20260803_191043318.webp",
-  "photos/aug/IMG_20260810_153257694.webp",
 ]
 
 [[cards]]
@@ -121,6 +135,7 @@ image = "photos/sep/main.webp"
 focus = [68, 19]
 zoom = 4
 hint = "Чаечек 1905 года"
+answer = "Чайная «Неслучайно»"
 extras = [
   "photos/sep/IMG_20260921_123631058.webp",
   "photos/sep/IMG_20260929_013441310.webp",
@@ -132,6 +147,7 @@ image = "photos/oct/main.webp"
 focus = [28, 21]
 zoom = 4
 hint = "Грачи прилетели, или не грачи?"
+answer = "Галки"
 extras = [
   "photos/oct/IMG_20261013_135055626.webp",
   "photos/oct/IMG_20261021_171912808.webp",
@@ -144,6 +160,7 @@ image = "photos/nov/main.webp"
 focus = [42, 18]
 zoom = 5
 hint = "Самое уютное место в Москве"
+answer = "Дом"
 extras = [
   "photos/nov/IMG_20261102_134938577.webp",
   "photos/nov/IMG_20261125_021038193.webp",
