@@ -22,7 +22,11 @@ focus = [34, 68]
 zoom = 3.5
 hint = "Место силы"
 answer = "Даблби"
-extras = ["photos/dec/IMG_3646.webp", "photos/dec/IMG_3652.webp"]
+extras = [
+  "photos/dec/IMG_3631.webp",
+  "photos/dec/IMG_3646.webp",
+  "photos/dec/IMG_3652.webp",
+]
 
 [[cards]]
 month = 1
