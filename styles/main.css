@@ -328,6 +328,13 @@ body {
 
 /* --- Лесок ---------------------------------------------------------------- */
 
+/* Растянут на всю сцену: вечером на нём фильтр, а фильтр делает блок
+   точкой отсчёта для деревьев внутри. Без этого деревья уехали бы. */
+.grove {
+  position: absolute;
+  inset: 0;
+}
+
 .tree,
 .pine {
   translate: -50% 0;
@@ -826,6 +833,271 @@ body {
   }
   to {
     transform: scaleX(0.25);
+  }
+}
+
+/* --- Вечер в финале -------------------------------------------------------- */
+
+/* Закатное небо лежит поверх сезонного и проявляется плавно:
+   градиент сам по себе не умеет плавно меняться. */
+.dusk {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    #5d63a8 0%,
+    #8a71b0 26%,
+    #c983aa 50%,
+    #f39d97 68%,
+    #ffc58a 84%
+  );
+  opacity: 0;
+  transition: opacity 2.4s ease;
+}
+
+.sun,
+.cloud {
+  transition:
+    top 3s cubic-bezier(0.4, 0, 0.3, 1),
+    background-color 2s,
+    box-shadow 2s,
+    opacity 2s;
+}
+.hills,
+.grove,
+.homestead {
+  transition: filter 2.4s;
+}
+.ground {
+  transition: background-color 0.9s, border-color 0.9s, filter 2.4s;
+}
+
+[data-time="evening"] .dusk {
+  opacity: 1;
+}
+/* Солнце садится за холмы. */
+[data-time="evening"] .sun {
+  top: 54vh;
+  background: #ffb066;
+  box-shadow: 0 0 0 calc(var(--u) * 6) rgba(255, 176, 102, 0.35);
+}
+[data-time="evening"] .cloud {
+  background: #f8c9cc;
+  opacity: 0.8;
+}
+/* Земля в лучах заката: чуть темнее и теплее, но ещё не ночь. */
+[data-time="evening"] :is(.hills, .grove, .ground) {
+  filter: brightness(0.84) saturate(1.1) sepia(0.14) hue-rotate(-12deg);
+}
+[data-time="evening"] .homestead {
+  filter: brightness(0.92) saturate(1.05) sepia(0.08);
+}
+/* В окнах зажгли свет. */
+[data-time="evening"] .h-glass {
+  fill: #ffd25e;
+}
+
+/* --- Салют ----------------------------------------------------------------- */
+
+/* Каждый залп — точка взрыва (left/top), ракета взлетает к ней снизу,
+   потом искры разлетаются двумя кольцами и оседают вниз.
+   Залпы идут по кругу с разной длиной цикла, поэтому не повторяются в такт. */
+.fireworks {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+[data-time="evening"] .fireworks {
+  display: block;
+}
+
+.fw {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  --r: calc(var(--u) * 34 * var(--s));
+  --anim: var(--dur) linear var(--delay) infinite;
+}
+
+.fw--1 {
+  --x: 13%;
+  --y: 15vh;
+  --s: 1;
+  --delay: 1.2s;
+  --dur: 3.7s;
+  --c: #ffd23f;
+  --c2: #fff3b0;
+}
+.fw--2 {
+  --x: 84%;
+  --y: 11vh;
+  --s: 1.15;
+  --delay: 2s;
+  --dur: 4.1s;
+  --c: #ff7aa8;
+  --c2: #ffd1e1;
+}
+.fw--3 {
+  --x: 50%;
+  --y: 7vh;
+  --s: 0.9;
+  --delay: 2.9s;
+  --dur: 3.9s;
+  --c: #7fe3c4;
+  --c2: #e4fff6;
+}
+.fw--4 {
+  --x: 29%;
+  --y: 31vh;
+  --s: 0.8;
+  --delay: 3.6s;
+  --dur: 4.4s;
+  --c: #c3a6ff;
+  --c2: #ffffff;
+}
+.fw--5 {
+  --x: 69%;
+  --y: 25vh;
+  --s: 0.95;
+  --delay: 4.3s;
+  --dur: 3.6s;
+  --c: #ff8a5c;
+  --c2: #ffd23f;
+}
+.fw--6 {
+  --x: 93%;
+  --y: 35vh;
+  --s: 0.75;
+  --delay: 1.7s;
+  --dur: 4.6s;
+  --c: #8fd3ff;
+  --c2: #fff3b0;
+}
+.fw--7 {
+  --x: 6%;
+  --y: 40vh;
+  --s: 0.85;
+  --delay: 2.5s;
+  --dur: 4.2s;
+  --c: #ff7aa8;
+  --c2: #ffd23f;
+}
+
+/* Ракета: светящийся хвостик, летит снизу и гаснет в точке взрыва. */
+.fw__rocket {
+  position: absolute;
+  left: calc(var(--u) * -0.5);
+  top: 0;
+  width: var(--u);
+  height: calc(var(--u) * 9);
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #fff7d6, var(--c) 30%, transparent);
+  opacity: 0;
+  animation: fw-launch var(--anim);
+}
+
+@keyframes fw-launch {
+  0% {
+    transform: translateY(calc(100vh - var(--y)));
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  27% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  30%,
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+/* Взрыв: вспышка в центре, а весь залп понемногу оседает вниз. */
+.fw__burst {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: fw-sink var(--anim);
+}
+.fw__burst::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--r) * -0.5);
+  top: calc(var(--r) * -0.5);
+  width: var(--r);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c2), transparent);
+  opacity: 0;
+  animation: fw-flash var(--anim);
+}
+
+@keyframes fw-sink {
+  0%,
+  30% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(calc(var(--u) * 10));
+  }
+}
+@keyframes fw-flash {
+  0%,
+  28% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  31% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  46%,
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+/* Искра — короткий штрих вдоль своего луча. Чётные летят дальше,
+   нечётные — внутреннее кольцо другого цвета. */
+.fw__burst i {
+  position: absolute;
+  left: calc(var(--u) * -0.55);
+  top: 0;
+  width: calc(var(--u) * 1.1);
+  height: calc(var(--u) * 6);
+  border-radius: 999px;
+  background: var(--c);
+  box-shadow: 0 0 calc(var(--u) * 2) var(--c);
+  transform-origin: 50% 0;
+  opacity: 0;
+  --k: 1;
+  animation: fw-spark var(--anim);
+}
+.fw__burst i:nth-child(even) {
+  --k: 0.58;
+  background: var(--c2);
+  box-shadow: 0 0 calc(var(--u) * 2) var(--c2);
+}
+
+@keyframes fw-spark {
+  0%,
+  28% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(0) scale(0.4);
+  }
+  30% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(0) scale(0.7);
+    animation-timing-function: cubic-bezier(0.1, 0.75, 0.3, 1);
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(calc(var(--r) * var(--k))) scale(0.35);
   }
 }
 
@@ -1339,7 +1611,8 @@ body {
   .m-steam {
     animation: none !important;
   }
-  .particles {
+  .particles,
+  [data-time="evening"] .fireworks {
     display: none;
   }
   .photo__img {

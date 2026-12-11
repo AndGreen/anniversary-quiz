@@ -3,6 +3,8 @@
 //! Здесь нет ни одной проверки сезона: в разметке всегда лежат все детали
 //! (ёлка, глинтвейн, тыквы, цветы), а CSS показывает нужные по атрибуту
 //! `data-season` на корневом элементе и перекрашивает остальное.
+//! Так же устроен вечер в финале: закатное небо и салют лежат в разметке
+//! всегда, а включаются атрибутом `data-time="evening"`.
 
 use crate::sprites;
 use leptos::prelude::*;
@@ -24,14 +26,38 @@ const GROVE: [(&str, u8); 9] = [
 /// Летом первые из них становятся бабочками, остальные скрыты.
 const PARTICLES: u32 = 26;
 
+/// Залпы салюта. Где и когда взрывается каждый — в CSS (`.fw--N`).
+const FIREWORKS: u32 = 7;
+/// Искры в одном залпе, разлетаются по кругу двумя кольцами.
+const SPARKS: u32 = 20;
+
 #[component]
 pub fn Scene() -> impl IntoView {
     view! {
         <div class="scene" aria-hidden="true">
+            <div class="dusk"></div>
             <div class="sun"></div>
             <div class="cloud cloud--1"></div>
             <div class="cloud cloud--2"></div>
             <div class="cloud cloud--3"></div>
+
+            // Салют стоит перед холмами: ракеты взлетают из-за них.
+            <div class="fireworks">
+                {(1..=FIREWORKS)
+                    .map(|n| {
+                        view! {
+                            <div class=format!("fw fw--{n}")>
+                                <span class="fw__rocket"></span>
+                                <span class="fw__burst">
+                                    {(0..SPARKS)
+                                        .map(|i| view! { <i style=format!("--a:{}deg", i * 360 / SPARKS)></i> })
+                                        .collect_view()}
+                                </span>
+                            </div>
+                        }
+                    })
+                    .collect_view()}
+            </div>
 
             <div class="hills hills--back" inner_html=sprites::HILLS_BACK></div>
             <div class="hills hills--front" inner_html=sprites::HILLS_FRONT></div>

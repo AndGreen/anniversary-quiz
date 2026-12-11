@@ -49,8 +49,17 @@ pub fn App(#[prop(optional)] initial: Option<GameState>) -> impl IntoView {
         })
     });
 
+    // Финал празднуем вечером, с салютом; всё остальное время — день.
+    let time_of_day = Memo::new(move |_| {
+        if state.with(|s| s.phase == Phase::Finale) {
+            "evening"
+        } else {
+            "day"
+        }
+    });
+
     view! {
-        <main class="app" data-season=move || season.get().slug()>
+        <main class="app" data-season=move || season.get().slug() data-time=move || time_of_day.get()>
             <Scene />
             <TopBar state=state total=total />
             <GameCard state=state dispatch=dispatch content=content />
