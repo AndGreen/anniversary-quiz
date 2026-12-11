@@ -1321,9 +1321,14 @@ body {
   max-width: 100%;
   max-height: 100%;
   transform-origin: 0 0;
-  transition: transform 1.4s cubic-bezier(0.2, 0.75, 0.2, 1);
   pointer-events: none;
   user-select: none;
+}
+/* Анимация только в сторону раскрытия. Обратно — к кусочку следующего
+   месяца — фото переключается мгновенно, иначе приближение выдаёт ответ:
+   Leptos не пересоздаёт <img>, а меняет у него src и transform. */
+.photo.is-revealed .photo__img {
+  transition: transform 1.4s cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 
 /* Невидимая картинка следующего раунда: нужна только для загрузки. */

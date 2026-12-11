@@ -35,8 +35,9 @@ pub fn App(#[prop(optional)] initial: Option<GameState>) -> impl IntoView {
     // Любое изменение состояния сразу сохраняется.
     Effect::new(move |_| state.with(browser::save));
 
-    // На заставке и в финале сезон берётся по сегодняшней дате,
-    // во время раунда — по месяцу фотографии. Ручной выбор важнее.
+    // На заставке сезон берётся по сегодняшней дате, во время раунда —
+    // по месяцу фотографии, а итоги (годовщина в декабре) всегда зимой.
+    // Ручной выбор важнее.
     let today = browser::current_month()
         .or_else(|| content.with_value(|c| c.cards.first().map(|card| card.month)))
         .unwrap_or(1);
@@ -44,7 +45,8 @@ pub fn App(#[prop(optional)] initial: Option<GameState>) -> impl IntoView {
         state.with(|s| {
             s.season_override.unwrap_or_else(|| match s.phase {
                 Phase::Round { index, .. } => content.with_value(|c| c.cards[index].season()),
-                _ => Season::from_month(today),
+                Phase::Finale | Phase::Prize => Season::Winter,
+                Phase::Intro => Season::from_month(today),
             })
         })
     });

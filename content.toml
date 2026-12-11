@@ -3,44 +3,54 @@
 title = "Наш годик"
 subtitle = "12 месяцев — 12 кусочков. Угадай по кусочку, где это мы или что за событие!"
 
-# Карточки идут в том порядке, в котором записаны здесь.
+# Карточки идут в том порядке, в котором записаны здесь: год с декабря по ноябрь.
 #
 #   month  — месяц фотографии (1–12); от него зависит время года в оформлении
-#   image  — файл из папки assets/photos
-#   focus  — центр кусочка: [слева, сверху] в процентах от размера фото
+#   image  — файл из папки assets/photos (готовит scripts/prepare-photos.sh)
+#   focus  — центр кусочка: [слева, сверху] в процентах от размера фото;
+#            [0, 0] — левый верхний угол, [50, 50] — центр, [100, 100] — правый нижний
 #   zoom   — увеличение кусочка: 4 — легко, 6 — нормально, 8 — сложно
 #   hint   — подсказка, открывается только по кнопке
 #   answer — подпись после раскрытия: место и событие
 #   extras — дополнительные фото этого месяца, показываются после ответа
 #            (их можно листать и открывать на весь экран); можно не писать.
-#            Сейчас там заглушки photos/extra-*.svg — замените своими.
+#            У месяцев без своих фото пока стоят заглушки photos/extra-*.svg.
+
+[[cards]]
+month = 12
+image = "photos/dec/main.webp"
+focus = [34, 68]
+zoom = 3.5
+hint = "Здесь будет подсказка про декабрь."
+answer = "Декабрь: место и событие"
+extras = ["photos/dec/IMG_3646.webp", "photos/dec/IMG_3652.webp"]
 
 [[cards]]
 month = 1
-image = "photos/01.svg"
-focus = [76, 74]
-zoom = 5
+image = "photos/jan/main.webp"
+focus = [83, 30]
+zoom = 4
 hint = "Здесь будет подсказка про январь."
 answer = "Январь: место и событие"
-extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
+extras = ["photos/jan/IMG_4066.webp", "photos/jan/IMG_4082.webp"]
 
 [[cards]]
 month = 2
-image = "photos/02.svg"
-focus = [76, 32]
+image = "photos/feb/main.webp"
+focus = [66, 31]  # кусочек выбран случайно — поправьте
 zoom = 5
 hint = "Здесь будет подсказка про февраль."
 answer = "Февраль: место и событие"
-extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
+extras = ["photos/feb/IMG_4425.webp", "photos/feb/IMG_4563.webp", "photos/feb/IMG_4598.webp"]
 
 [[cards]]
 month = 3
-image = "photos/03.svg"
-focus = [76, 74]
-zoom = 5
+image = "photos/mar/main.webp"
+focus = [84, 39]
+zoom = 4
 hint = "Здесь будет подсказка про март."
 answer = "Март: место и событие"
-extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
+extras = ["photos/mar/IMG_4775.webp", "photos/mar/IMG_4919.webp"]
 
 [[cards]]
 month = 4
@@ -112,13 +122,4 @@ focus = [22, 66]
 zoom = 5
 hint = "Здесь будет подсказка про ноябрь."
 answer = "Ноябрь: место и событие"
-extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
-
-[[cards]]
-month = 12
-image = "photos/12.svg"
-focus = [76, 32]
-zoom = 5
-hint = "Здесь будет подсказка про декабрь."
-answer = "Декабрь: место и событие"
 extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
