@@ -19,24 +19,23 @@ SRGB="/System/Library/ColorSync/Profiles/sRGB Profile.icc"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-# Значение тега Orientation (1, 3, 6 или 8) из EXIF.
+# Значение тега Orientation (1, 3, 6 или 8) из EXIF. Работает и для JPEG, и для HEIC:
+# ищем блок «Exif\0\0» с заголовком TIFF за ним, где бы он ни лежал в файле
+# (sips сам поворот из HEIC не применяет).
 orientation() {
   python3 -I - "$1" <<'EOF'
-import struct, sys
-d = open(sys.argv[1], "rb").read(200000)
-i, o = 2, 1
-while i + 4 <= len(d) and d[i] == 0xFF:
-    m, ln = d[i + 1], struct.unpack(">H", d[i + 2:i + 4])[0]
-    if m == 0xE1 and d[i + 4:i + 10] == b"Exif\0\0":
-        t = d[i + 10:i + 2 + ln]
-        e = ">" if t[:2] == b"MM" else "<"
-        off = struct.unpack(e + "I", t[4:8])[0]
-        for k in range(struct.unpack(e + "H", t[off:off + 2])[0]):
-            p = off + 2 + 12 * k
-            if struct.unpack(e + "H", t[p:p + 2])[0] == 0x112:
-                o = struct.unpack(e + "H", t[p + 8:p + 10])[0]
-        break
-    i += 2 + ln
+import re, struct, sys
+d = open(sys.argv[1], "rb").read()
+o = 1
+m = re.search(rb"Exif\0\0(MM\0\x2a|II\x2a\0)", d)
+if m:
+    t = d[m.start() + 6:]
+    e = ">" if t[:2] == b"MM" else "<"
+    off = struct.unpack(e + "I", t[4:8])[0]
+    for k in range(struct.unpack(e + "H", t[off:off + 2])[0]):
+        p = off + 2 + 12 * k
+        if struct.unpack(e + "H", t[p:p + 2])[0] == 0x112:
+            o = struct.unpack(e + "H", t[p + 8:p + 10])[0]
 print(o)
 EOF
 }

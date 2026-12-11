@@ -54,39 +54,60 @@ extras = ["photos/mar/IMG_4775.webp", "photos/mar/IMG_4919.webp"]
 
 [[cards]]
 month = 4
-image = "photos/04.svg"
-focus = [76, 32]
-zoom = 5
+image = "photos/apr/main.webp"
+focus = [58, 57]
+zoom = 6
 hint = "Здесь будет подсказка про апрель."
 answer = "Апрель: место и событие"
-extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
+extras = [
+  "photos/apr/IMG_5013.webp",
+  "photos/apr/img.webp",
+]
 
 [[cards]]
 month = 5
-image = "photos/05.svg"
-focus = [22, 66]
-zoom = 5
+image = "photos/may/main.webp"
+focus = [84, 52]
+zoom = 4
 hint = "Здесь будет подсказка про май."
 answer = "Май: место и событие"
-extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
+extras = [
+  "photos/may/IMG_0045.webp",
+  "photos/may/IMG_0046.webp",
+  "photos/may/IMG_0089.webp",
+  "photos/may/IMG_0112.webp",
+  "photos/may/IMG_0181.webp",
+  "photos/may/IMG_0277.webp",
+]
 
 [[cards]]
 month = 6
-image = "photos/06.svg"
-focus = [76, 32]
-zoom = 5
+image = "photos/jun/main.webp"
+focus = [22, 33]
+zoom = 4
 hint = "Здесь будет подсказка про июнь."
 answer = "Июнь: место и событие"
-extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
+extras = [
+  "photos/jun/70a4abe41da889f5bb440357a0e81c66.webp",
+  "photos/jun/DSC00451.webp",
+  "photos/jun/IMG_0375.webp",
+  "photos/jun/IMG_1117.webp",
+  "photos/jun/IMG_20260629_235148555.webp",
+]
 
 [[cards]]
 month = 7
-image = "photos/07.svg"
-focus = [30, 66]
-zoom = 5
+image = "photos/jul/main.webp"
+focus = [46, 18]
+zoom = 4
 hint = "Здесь будет подсказка про июль."
 answer = "Июль: место и событие"
-extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
+extras = [
+  "photos/jul/IMG_20260709_204937887.webp",
+  "photos/jul/IMG_20260721_224244268.webp",
+  "photos/jul/IMG_20260727_181308127.webp",
+  "photos/jul/IMG_20260729_212810158.webp",
+]
 
 [[cards]]
 month = 8
