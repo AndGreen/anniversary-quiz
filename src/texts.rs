@@ -2,7 +2,7 @@
 //! Название игры, подсказки и подписи к фото лежат в `content.toml`.
 
 pub const START: &str = "Начать";
-pub const QUESTION: &str = "Что это за место и что за событие?";
+pub const QUESTION: &str = "Что это за место?";
 pub const HINT: &str = "Подсказка";
 pub const HINTS: &str = "Подсказки";
 pub const REVEAL: &str = "Показать фото";
