@@ -11,7 +11,6 @@ subtitle = "12 месяцев — 12 кусочков. Угадай по кус�
 #            [0, 0] — левый верхний угол, [50, 50] — центр, [100, 100] — правый нижний
 #   zoom   — увеличение кусочка: 4 — легко, 6 — нормально, 8 — сложно
 #   hint   — подсказка, открывается только по кнопке (всего 3 на игру)
-#   answer — подпись после раскрытия: место и событие
 #   extras — дополнительные фото этого месяца, показываются после ответа
 #            (их можно листать и открывать на весь экран); можно не писать.
 #            У месяцев без своих фото пока стоят заглушки photos/extra-*.svg.
@@ -22,7 +21,6 @@ image = "photos/dec/main.webp"
 focus = [34, 68]
 zoom = 3.5
 hint = "Здесь будет подсказка про декабрь."
-answer = "Декабрь: место и событие"
 extras = ["photos/dec/IMG_3646.webp", "photos/dec/IMG_3652.webp"]
 
 [[cards]]
@@ -31,7 +29,6 @@ image = "photos/jan/main.webp"
 focus = [83, 30]
 zoom = 4
 hint = "Здесь будет подсказка про январь."
-answer = "Январь: место и событие"
 extras = ["photos/jan/IMG_4066.webp", "photos/jan/IMG_4082.webp"]
 
 [[cards]]
@@ -40,7 +37,6 @@ image = "photos/feb/main.webp"
 focus = [66, 31]  # кусочек выбран случайно — поправьте
 zoom = 5
 hint = "Здесь будет подсказка про февраль."
-answer = "Февраль: место и событие"
 extras = ["photos/feb/IMG_4425.webp", "photos/feb/IMG_4563.webp", "photos/feb/IMG_4598.webp"]
 
 [[cards]]
@@ -49,7 +45,6 @@ image = "photos/mar/main.webp"
 focus = [84, 39]
 zoom = 4
 hint = "Здесь будет подсказка про март."
-answer = "Март: место и событие"
 extras = ["photos/mar/IMG_4775.webp", "photos/mar/IMG_4919.webp"]
 
 [[cards]]
@@ -58,7 +53,6 @@ image = "photos/apr/main.webp"
 focus = [58, 57]
 zoom = 6
 hint = "Здесь будет подсказка про апрель."
-answer = "Апрель: место и событие"
 extras = [
   "photos/apr/IMG_5013.webp",
   "photos/apr/img.webp",
@@ -70,7 +64,6 @@ image = "photos/may/main.webp"
 focus = [84, 52]
 zoom = 4
 hint = "Здесь будет подсказка про май."
-answer = "Май: место и событие"
 extras = [
   "photos/may/IMG_0045.webp",
   "photos/may/IMG_0046.webp",
@@ -86,7 +79,6 @@ image = "photos/jun/main.webp"
 focus = [22, 33]
 zoom = 4
 hint = "Здесь будет подсказка про июнь."
-answer = "Июнь: место и событие"
 extras = [
   "photos/jun/70a4abe41da889f5bb440357a0e81c66.webp",
   "photos/jun/DSC00451.webp",
@@ -101,7 +93,6 @@ image = "photos/jul/main.webp"
 focus = [46, 18]
 zoom = 4
 hint = "Здесь будет подсказка про июль."
-answer = "Июль: место и событие"
 extras = [
   "photos/jul/IMG_20260709_204937887.webp",
   "photos/jul/IMG_20260721_224244268.webp",
@@ -115,7 +106,6 @@ image = "photos/08.svg"
 focus = [22, 32]
 zoom = 5
 hint = "Здесь будет подсказка про август."
-answer = "Август: место и событие"
 extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
@@ -124,7 +114,6 @@ image = "photos/09.svg"
 focus = [76, 24]
 zoom = 5
 hint = "Здесь будет подсказка про сентябрь."
-answer = "Сентябрь: место и событие"
 extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
@@ -133,7 +122,6 @@ image = "photos/10.svg"
 focus = [68, 66]
 zoom = 5
 hint = "Здесь будет подсказка про октябрь."
-answer = "Октябрь: место и событие"
 extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
@@ -142,5 +130,4 @@ image = "photos/11.svg"
 focus = [22, 66]
 zoom = 5
 hint = "Здесь будет подсказка про ноябрь."
-answer = "Ноябрь: место и событие"
 extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]

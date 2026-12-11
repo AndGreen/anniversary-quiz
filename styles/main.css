@@ -1376,13 +1376,6 @@ body {
   margin: 0;
   font: 400 1.2rem/1.25 var(--font-pixel);
 }
-.answer {
-  margin: 0;
-  font-size: 1.12rem;
-  font-weight: 800;
-  line-height: 1.35;
-  text-wrap: balance;
-}
 .hint {
   width: 100%;
   margin: 2px 0;

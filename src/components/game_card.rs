@@ -129,7 +129,6 @@ fn Round(
                 Stage::Answered => {
                     view! {
                         <div class="step step--memories">
-                            <p class="answer">{card.with_value(|c| c.answer.clone())}</p>
                             {has_extras
                                 .then(|| view! { <Extras photos=photos first=1 viewer=viewer /> })}
                             <div class="actions">
@@ -148,7 +147,6 @@ fn Round(
                 Stage::Revealed => {
                     view! {
                         <div class="step step--answer">
-                            <p class="answer">{card.with_value(|c| c.answer.clone())}</p>
                             <p class="ask">{texts::ASK_RESULT}</p>
                             <div class="actions">
                                 <button

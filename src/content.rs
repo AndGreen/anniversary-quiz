@@ -33,8 +33,6 @@ pub struct Card {
     /// Во сколько раз кусочек увеличен относительно целой фотографии.
     pub zoom: f32,
     pub hint: String,
-    /// Подпись после раскрытия: место и событие.
-    pub answer: String,
     /// Дополнительные фотографии этого месяца: показываются после ответа,
     /// просто чтобы посмотреть и вспомнить. Можно не указывать.
     #[serde(default)]
@@ -130,14 +128,12 @@ mod tests {
             focus = [50, 50]
             zoom = 4
             hint = "h"
-            answer = "a"
             [[cards]]
             month = 2
             image = "b.jpg"
             focus = [50, 50]
             zoom = 4
             hint = "h"
-            answer = "a"
             extras = ["b-1.jpg", "b-2.jpg"]
         "#;
         let content = Content::parse(source).unwrap();
@@ -156,7 +152,6 @@ mod tests {
             focus = [50, 50]
             zoom = 4
             hint = "h"
-            answer = "a"
         "#;
         let err = Content::parse(source).unwrap_err();
         assert!(err.contains("карточка №1"), "{err}");
@@ -169,7 +164,6 @@ mod tests {
             focus,
             zoom,
             hint: String::new(),
-            answer: String::new(),
             extras: Vec::new(),
         }
     }
