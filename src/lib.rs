@@ -51,7 +51,7 @@ pub fn App(#[prop(optional)] initial: Option<GameState>) -> impl IntoView {
 
     // Финал празднуем вечером, с салютом; всё остальное время — день.
     let time_of_day = Memo::new(move |_| {
-        if state.with(|s| s.phase == Phase::Finale) {
+        if state.with(|s| matches!(s.phase, Phase::Finale | Phase::Prize)) {
             "evening"
         } else {
             "day"

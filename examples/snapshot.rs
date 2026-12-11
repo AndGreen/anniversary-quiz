@@ -37,7 +37,9 @@ fn main() -> io::Result<()> {
     s.apply(Msg::OpenHint, total);
     pages.push(("round-hint".into(), s.clone()));
     s.apply(Msg::Reveal, total);
-    pages.push(("round-revealed".into(), s));
+    pages.push(("round-revealed".into(), s.clone()));
+    s.apply(Msg::Answer(true), total);
+    pages.push(("round-answered".into(), s));
 
     let summer = play(&[true, false, true, true, true, false], total);
     pages.push(("round-summer".into(), summer));
@@ -53,7 +55,10 @@ fn main() -> io::Result<()> {
             *a = false;
         }
     }
-    pages.push(("finale".into(), play(&answers, total)));
+    let mut finale = play(&answers, total);
+    pages.push(("finale".into(), finale.clone()));
+    finale.apply(Msg::OpenPrize, total);
+    pages.push(("prize".into(), finale));
 
     let mut index =
         String::from("<!DOCTYPE html><meta charset=\"utf-8\"><title>Снимки</title><ul>");
@@ -82,6 +87,7 @@ fn play(answers: &[bool], total: usize) -> GameState {
     for &a in answers {
         s.apply(Msg::Reveal, total);
         s.apply(Msg::Answer(a), total);
+        s.apply(Msg::Next, total);
     }
     s
 }

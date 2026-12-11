@@ -8,8 +8,18 @@ pub const REVEAL: &str = "Показать фото";
 pub const ASK_RESULT: &str = "Ну что, угадала?";
 pub const GUESSED: &str = "Угадала!";
 pub const MISSED: &str = "Мимо";
+pub const MORE_PHOTOS: &str = "Ещё фотки этого месяца";
+pub const NEXT_QUESTION: &str = "Следующий вопрос";
+pub const TO_RESULTS: &str = "К итогам";
+
+pub const VIEWER: &str = "Фото на весь экран";
+pub const OPEN_PHOTO: &str = "Открыть фото";
+pub const CLOSE: &str = "Закрыть";
+pub const PREV_PHOTO: &str = "Предыдущее фото";
+pub const NEXT_PHOTO: &str = "Следующее фото";
 
 pub const FINALE_TITLE: &str = "Вот и весь наш годик!";
+pub const TO_PRIZE: &str = "Перейти к призу";
 pub const PRIZE_TITLE: &str = "А теперь — приз!";
 pub const ADD_BONUS: &str = "+ бонусный";
 pub const RESTART: &str = "Сыграть ещё раз";
@@ -53,7 +63,7 @@ pub fn verdict(guessed: usize, total: usize) -> &'static str {
     }
 }
 
-/// Строка с призом на финальном экране.
+/// Строка с призом на слайде приза.
 pub fn prize_line(guessed: u32, bonus_count: u32) -> String {
     if guessed == 0 {
         format!(

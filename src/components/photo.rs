@@ -12,6 +12,10 @@ pub fn Photo(
     /// Трансформация для кусочка, см. `Card::fragment_transform`.
     fragment: String,
     #[prop(into)] revealed: Signal<bool>,
+    /// Нажатие на раскрытую фотографию (открывает её на весь экран).
+    /// Пока виден только кусочек, нажатие ничего не делает.
+    #[prop(optional)]
+    on_open: Option<Callback<()>>,
 ) -> impl IntoView {
     let transform = move || {
         if revealed.get() {
@@ -22,7 +26,16 @@ pub fn Photo(
     };
 
     view! {
-        <figure class="photo pixel-box" class:is-revealed=move || revealed.get()>
+        <figure
+            class="photo pixel-box"
+            class:is-revealed=move || revealed.get()
+            class:is-zoomable=move || revealed.get() && on_open.is_some()
+            on:click=move |_| {
+                if let Some(open) = on_open.filter(|_| revealed.get_untracked()) {
+                    open.run(());
+                }
+            }
+        >
             <div class="photo__frame">
                 <img class="photo__img" src=src alt="" draggable="false" style:transform=transform />
             </div>

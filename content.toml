@@ -1,7 +1,7 @@
 # Всё содержимое игры. После правки пересоберите проект (trunk serve делает это сам).
 
 title = "Наш годик"
-subtitle = "12 месяцев — 12 кусочков. Угадай по кусочку, где это мы и что за событие!"
+subtitle = "12 месяцев — 12 кусочков. Угадай по кусочку, где это мы или что за событие!"
 
 # Карточки идут в том порядке, в котором записаны здесь.
 #
@@ -11,6 +11,9 @@ subtitle = "12 месяцев — 12 кусочков. Угадай по кус�
 #   zoom   — увеличение кусочка: 4 — легко, 6 — нормально, 8 — сложно
 #   hint   — подсказка, открывается только по кнопке
 #   answer — подпись после раскрытия: место и событие
+#   extras — дополнительные фото этого месяца, показываются после ответа
+#            (их можно листать и открывать на весь экран); можно не писать.
+#            Сейчас там заглушки photos/extra-*.svg — замените своими.
 
 [[cards]]
 month = 1
@@ -19,6 +22,7 @@ focus = [76, 74]
 zoom = 5
 hint = "Здесь будет подсказка про январь."
 answer = "Январь: место и событие"
+extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
 month = 2
@@ -27,6 +31,7 @@ focus = [76, 32]
 zoom = 5
 hint = "Здесь будет подсказка про февраль."
 answer = "Февраль: место и событие"
+extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
 month = 3
@@ -35,6 +40,7 @@ focus = [76, 74]
 zoom = 5
 hint = "Здесь будет подсказка про март."
 answer = "Март: место и событие"
+extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
 month = 4
@@ -43,6 +49,7 @@ focus = [76, 32]
 zoom = 5
 hint = "Здесь будет подсказка про апрель."
 answer = "Апрель: место и событие"
+extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
 month = 5
@@ -51,6 +58,7 @@ focus = [22, 66]
 zoom = 5
 hint = "Здесь будет подсказка про май."
 answer = "Май: место и событие"
+extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
 month = 6
@@ -59,6 +67,7 @@ focus = [76, 32]
 zoom = 5
 hint = "Здесь будет подсказка про июнь."
 answer = "Июнь: место и событие"
+extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
 month = 7
@@ -67,6 +76,7 @@ focus = [30, 66]
 zoom = 5
 hint = "Здесь будет подсказка про июль."
 answer = "Июль: место и событие"
+extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
 month = 8
@@ -75,6 +85,7 @@ focus = [22, 32]
 zoom = 5
 hint = "Здесь будет подсказка про август."
 answer = "Август: место и событие"
+extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
 month = 9
@@ -83,6 +94,7 @@ focus = [76, 24]
 zoom = 5
 hint = "Здесь будет подсказка про сентябрь."
 answer = "Сентябрь: место и событие"
+extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
 month = 10
@@ -91,6 +103,7 @@ focus = [68, 66]
 zoom = 5
 hint = "Здесь будет подсказка про октябрь."
 answer = "Октябрь: место и событие"
+extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
 month = 11
@@ -99,6 +112,7 @@ focus = [22, 66]
 zoom = 5
 hint = "Здесь будет подсказка про ноябрь."
 answer = "Ноябрь: место и событие"
+extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]
 
 [[cards]]
 month = 12
@@ -107,3 +121,4 @@ focus = [76, 32]
 zoom = 5
 hint = "Здесь будет подсказка про декабрь."
 answer = "Декабрь: место и событие"
+extras = ["photos/extra-1.svg", "photos/extra-2.svg", "photos/extra-3.svg"]

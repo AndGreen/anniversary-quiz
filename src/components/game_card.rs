@@ -1,7 +1,7 @@
 //! Карточка игры, которая висит поверх сцены.
-//! Внутри неё сменяются три экрана: заставка, раунд и финал.
+//! Внутри неё сменяются экраны: заставка, раунд, финал со счётом и приз.
 
-use super::Photo;
+use super::{Extras, Photo, Viewer};
 use crate::content::Content;
 use crate::model::{GameState, Msg, Phase, Stage};
 use crate::sprites::{self, pixel_svg};
@@ -16,6 +16,7 @@ enum Screen {
     Intro,
     Round(usize),
     Finale,
+    Prize,
 }
 
 #[component]
@@ -28,6 +29,7 @@ pub fn GameCard(
         Phase::Intro => Screen::Intro,
         Phase::Round { index, .. } => Screen::Round(index),
         Phase::Finale => Screen::Finale,
+        Phase::Prize => Screen::Prize,
     });
 
     view! {
@@ -41,12 +43,13 @@ pub fn GameCard(
                 Screen::Finale => {
                     view! { <Finale state=state dispatch=dispatch content=content /> }.into_any()
                 }
+                Screen::Prize => view! { <Prize state=state dispatch=dispatch /> }.into_any(),
             }}
         </section>
     }
 }
 
-/// Венок с сердечком — эмблема на заставке и в финале.
+/// Венок с сердечком — эмблема на заставке, в финале и на призе.
 /// Это тот же венок, что висит на двери, и он так же меняется по сезону.
 #[component]
 fn Emblem() -> impl IntoView {
@@ -84,20 +87,26 @@ fn Round(
     let total = content.with_value(|c| c.cards.len());
     let card = StoredValue::new(content.with_value(|c| c.cards[index].clone()));
 
-    let revealed = Memo::new(move |_| {
-        state.with(|s| {
-            matches!(
-                s.phase,
-                Phase::Round {
-                    stage: Stage::Revealed,
-                    ..
-                }
-            )
+    let stage = Memo::new(move |_| {
+        state.with(|s| match s.phase {
+            Phase::Round { stage, .. } => stage,
+            _ => Stage::Fragment,
         })
     });
+    let revealed = Memo::new(move |_| stage.get() != Stage::Fragment);
     let hint_open = Memo::new(move |_| state.with(|s| s.hint_open));
     // Следующая фотография подгружается заранее, чтобы кусочек появлялся сразу.
     let next_image = content.with_value(|c| c.cards.get(index + 1).map(|next| next.image.clone()));
+    let is_last = index + 1 == total;
+
+    // Все фото карточки для просмотра на весь экран: главное и дополнительные.
+    let photos = StoredValue::new(card.with_value(|c| {
+        std::iter::once(c.image.clone())
+            .chain(c.extras.iter().cloned())
+            .collect::<Vec<_>>()
+    }));
+    let has_extras = photos.with_value(|p| p.len() > 1);
+    let viewer = RwSignal::new(None::<usize>);
 
     view! {
         <div class="screen round">
@@ -110,11 +119,31 @@ fn Round(
                 src=card.with_value(|c| c.image.clone())
                 fragment=card.with_value(|c| c.fragment_transform())
                 revealed=revealed
+                on_open=Callback::new(move |()| viewer.set(Some(0)))
             />
             {next_image.map(|src| view! { <img class="preload" src=src alt="" aria-hidden="true" /> })}
 
-            {move || {
-                if revealed.get() {
+            {move || match stage.get() {
+                Stage::Answered => {
+                    view! {
+                        <div class="step step--memories">
+                            <p class="answer">{card.with_value(|c| c.answer.clone())}</p>
+                            {has_extras
+                                .then(|| view! { <Extras photos=photos first=1 viewer=viewer /> })}
+                            <div class="actions">
+                                <button
+                                    type="button"
+                                    class="btn btn--main"
+                                    on:click=move |_| dispatch.run(Msg::Next)
+                                >
+                                    {if is_last { texts::TO_RESULTS } else { texts::NEXT_QUESTION }}
+                                </button>
+                            </div>
+                        </div>
+                    }
+                        .into_any()
+                }
+                Stage::Revealed => {
                     view! {
                         <div class="step step--answer">
                             <p class="answer">{card.with_value(|c| c.answer.clone())}</p>
@@ -138,7 +167,8 @@ fn Round(
                         </div>
                     }
                         .into_any()
-                } else {
+                }
+                Stage::Fragment => {
                     view! {
                         <div class="step step--guess">
                             <p class="ask">{texts::QUESTION}</p>
@@ -176,10 +206,13 @@ fn Round(
                         .into_any()
                 }
             }}
+
+            <Viewer photos=photos current=viewer />
         </div>
     }
 }
 
+/// Итоговый счёт. Приз — на следующем слайде.
 #[component]
 fn Finale(
     state: RwSignal<GameState>,
@@ -187,9 +220,7 @@ fn Finale(
     content: StoredValue<Content>,
 ) -> impl IntoView {
     let total = content.with_value(|c| c.cards.len());
-    // К финалу счёт уже не меняется, растут только бонусы.
     let (guessed, missed) = state.with_untracked(|s| (s.guessed(), s.missed()));
-    let bonus = Memo::new(move |_| state.with(|s| s.bonus));
 
     view! {
         <div class="screen finale">
@@ -202,17 +233,34 @@ fn Finale(
             </p>
             <p class="lead">{texts::verdict(guessed, total)}</p>
 
-            <div class="prize">
-                <h3 class="prize__title">{texts::PRIZE_TITLE}</h3>
-                <p class="prize__line">{move || texts::prize_line(guessed as u32, bonus.get())}</p>
-                <div class="hearts">
-                    {(0..guessed)
-                        .map(|_| view! { <span class="heart" inner_html=pixel_svg(sprites::HEART)></span> })
-                        .collect_view()}
-                    <For each=move || 0..bonus.get() key=|i| *i let:_i>
-                        <span class="heart heart--bonus" inner_html=pixel_svg(sprites::HEART)></span>
-                    </For>
-                </div>
+            <div class="actions">
+                <button type="button" class="btn btn--main" on:click=move |_| dispatch.run(Msg::OpenPrize)>
+                    {texts::TO_PRIZE}
+                </button>
+            </div>
+        </div>
+    }
+}
+
+/// Приз: по сердечку за угаданную фотографию плюс бонусные.
+#[component]
+fn Prize(state: RwSignal<GameState>, dispatch: Callback<Msg>) -> impl IntoView {
+    // Счёт уже не меняется, растут только бонусы.
+    let guessed = state.with_untracked(|s| s.guessed());
+    let bonus = Memo::new(move |_| state.with(|s| s.bonus));
+
+    view! {
+        <div class="screen prize">
+            <Emblem />
+            <h2 class="title title--small">{texts::PRIZE_TITLE}</h2>
+            <p class="prize__line">{move || texts::prize_line(guessed as u32, bonus.get())}</p>
+            <div class="hearts">
+                {(0..guessed)
+                    .map(|_| view! { <span class="heart" inner_html=pixel_svg(sprites::HEART)></span> })
+                    .collect_view()}
+                <For each=move || 0..bonus.get() key=|i| *i let:_i>
+                    <span class="heart heart--bonus" inner_html=pixel_svg(sprites::HEART)></span>
+                </For>
             </div>
 
             <div class="actions">

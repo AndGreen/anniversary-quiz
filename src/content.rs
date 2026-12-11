@@ -35,6 +35,10 @@ pub struct Card {
     pub hint: String,
     /// Подпись после раскрытия: место и событие.
     pub answer: String,
+    /// Дополнительные фотографии этого месяца: показываются после ответа,
+    /// просто чтобы посмотреть и вспомнить. Можно не указывать.
+    #[serde(default)]
+    pub extras: Vec<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Deserialize)]
@@ -116,6 +120,32 @@ mod tests {
     }
 
     #[test]
+    fn extras_are_optional() {
+        let source = r#"
+            title = "t"
+            subtitle = "s"
+            [[cards]]
+            month = 1
+            image = "a.jpg"
+            focus = [50, 50]
+            zoom = 4
+            hint = "h"
+            answer = "a"
+            [[cards]]
+            month = 2
+            image = "b.jpg"
+            focus = [50, 50]
+            zoom = 4
+            hint = "h"
+            answer = "a"
+            extras = ["b-1.jpg", "b-2.jpg"]
+        "#;
+        let content = Content::parse(source).unwrap();
+        assert!(content.cards[0].extras.is_empty());
+        assert_eq!(content.cards[1].extras, ["b-1.jpg", "b-2.jpg"]);
+    }
+
+    #[test]
     fn bad_values_are_rejected_with_card_number() {
         let source = r#"
             title = "t"
@@ -140,6 +170,7 @@ mod tests {
             zoom,
             hint: String::new(),
             answer: String::new(),
+            extras: Vec::new(),
         }
     }
 

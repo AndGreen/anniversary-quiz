@@ -14,13 +14,19 @@ pub enum Stage {
     Fragment,
     /// Фотография показана целиком, ждём ответа «угадала / мимо».
     Revealed,
+    /// Ответ записан, показываем дополнительные фотографии
+    /// и ждём кнопки «следующий вопрос».
+    Answered,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
 pub enum Phase {
     Intro,
     Round { index: usize, stage: Stage },
+    /// Итоговый счёт.
     Finale,
+    /// Отдельный слайд с призом, сюда ведёт кнопка из финала.
+    Prize,
 }
 
 #[derive(Clone, PartialEq, Debug, Serialize, Deserialize)]
@@ -40,6 +46,8 @@ pub enum Msg {
     OpenHint,
     Reveal,
     Answer(bool),
+    Next,
+    OpenPrize,
     AddBonus,
     Restart,
     SetSeason(Option<Season>),
@@ -94,6 +102,18 @@ impl GameState {
                 },
             ) => {
                 self.results.push(guessed);
+                self.phase = Phase::Round {
+                    index,
+                    stage: Stage::Answered,
+                };
+            }
+            (
+                Msg::Next,
+                Phase::Round {
+                    index,
+                    stage: Stage::Answered,
+                },
+            ) => {
                 self.hint_open = false;
                 let next = index + 1;
                 self.phase = if next < total {
@@ -105,7 +125,8 @@ impl GameState {
                     Phase::Finale
                 };
             }
-            (Msg::AddBonus, Phase::Finale) => self.bonus += 1,
+            (Msg::OpenPrize, Phase::Finale) => self.phase = Phase::Prize,
+            (Msg::AddBonus, Phase::Prize) => self.bonus += 1,
             (Msg::Restart, _) => {
                 *self = GameState {
                     season_override: self.season_override,
@@ -135,8 +156,11 @@ impl GameState {
     pub fn fits(&self, total: usize) -> bool {
         match self.phase {
             Phase::Intro => self.results.is_empty(),
-            Phase::Round { index, .. } => index < total && self.results.len() == index,
-            Phase::Finale => self.results.len() == total,
+            Phase::Round { index, stage } => {
+                let answered = usize::from(stage == Stage::Answered);
+                index < total && self.results.len() == index + answered
+            }
+            Phase::Finale | Phase::Prize => self.results.len() == total,
         }
     }
 }
@@ -153,6 +177,7 @@ mod tests {
         for &a in answers {
             s.apply(Msg::Reveal, TOTAL);
             s.apply(Msg::Answer(a), TOTAL);
+            s.apply(Msg::Next, TOTAL);
         }
         s
     }
@@ -201,7 +226,44 @@ mod tests {
         assert!(s.hint_open);
         s.apply(Msg::Reveal, TOTAL);
         s.apply(Msg::Answer(false), TOTAL);
+        s.apply(Msg::Next, TOTAL);
         assert!(!s.hint_open);
+    }
+
+    #[test]
+    fn answer_shows_extra_photos_until_next_is_pressed() {
+        let mut s = GameState::default();
+        s.apply(Msg::Start, TOTAL);
+        s.apply(Msg::Next, TOTAL);
+        assert_eq!(
+            s.phase,
+            Phase::Round {
+                index: 0,
+                stage: Stage::Fragment
+            },
+            "пропустить вопрос нельзя"
+        );
+        s.apply(Msg::Reveal, TOTAL);
+        s.apply(Msg::Answer(true), TOTAL);
+        assert_eq!(
+            s.phase,
+            Phase::Round {
+                index: 0,
+                stage: Stage::Answered
+            }
+        );
+        assert_eq!(s.guessed(), 1, "счёт обновляется сразу после ответа");
+        assert!(s.fits(TOTAL));
+        s.apply(Msg::Answer(false), TOTAL);
+        assert_eq!(s.results.len(), 1, "ответить дважды нельзя");
+        s.apply(Msg::Next, TOTAL);
+        assert_eq!(
+            s.phase,
+            Phase::Round {
+                index: 1,
+                stage: Stage::Fragment
+            }
+        );
     }
 
     #[test]
@@ -212,7 +274,19 @@ mod tests {
     }
 
     #[test]
-    fn prize_is_guessed_plus_bonus_and_bonus_grows_only_in_finale() {
+    fn prize_opens_only_from_finale() {
+        let mut s = play(&[true, false]);
+        s.apply(Msg::OpenPrize, TOTAL);
+        assert!(matches!(s.phase, Phase::Round { .. }), "посреди игры приз не открыть");
+
+        let mut s = play(&[true; TOTAL]);
+        s.apply(Msg::OpenPrize, TOTAL);
+        assert_eq!(s.phase, Phase::Prize);
+        assert!(s.fits(TOTAL));
+    }
+
+    #[test]
+    fn prize_is_guessed_plus_bonus_and_bonus_grows_only_on_prize_slide() {
         let mut s = play(&[true, false, true]);
         s.apply(Msg::AddBonus, TOTAL);
         assert_eq!(s.bonus, STARTING_BONUS, "до финала бонус не растёт");
@@ -221,6 +295,9 @@ mod tests {
             true, false, true, true, false, true, true, true, false, true, true, true,
         ]);
         assert_eq!(s.kisses(), 9 + STARTING_BONUS);
+        s.apply(Msg::AddBonus, TOTAL);
+        assert_eq!(s.bonus, STARTING_BONUS, "на слайде со счётом бонус не растёт");
+        s.apply(Msg::OpenPrize, TOTAL);
         s.apply(Msg::AddBonus, TOTAL);
         s.apply(Msg::AddBonus, TOTAL);
         assert_eq!(s.kisses(), 9 + STARTING_BONUS + 2);
@@ -237,6 +314,7 @@ mod tests {
     fn restart_resets_game_but_keeps_season_choice() {
         let mut s = play(&[true; TOTAL]);
         s.apply(Msg::SetSeason(Some(Season::Autumn)), TOTAL);
+        s.apply(Msg::OpenPrize, TOTAL);
         s.apply(Msg::AddBonus, TOTAL);
         s.apply(Msg::Restart, TOTAL);
         assert_eq!(s.phase, Phase::Intro);
@@ -259,6 +337,10 @@ mod tests {
     fn saved_state_is_checked_against_card_count() {
         assert!(GameState::default().fits(TOTAL));
         assert!(play(&[true, false]).fits(TOTAL));
+        let mut answered = play(&[true, false]);
+        answered.apply(Msg::Reveal, TOTAL);
+        answered.apply(Msg::Answer(true), TOTAL);
+        assert!(answered.fits(TOTAL));
         assert!(play(&[true; TOTAL]).fits(TOTAL));
         // Сохранили на 12 карточках, а в игре осталось 5.
         assert!(!play(&[true; 8]).fits(5));
